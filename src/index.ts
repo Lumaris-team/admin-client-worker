@@ -15,10 +15,12 @@ const ROUTES: Record<string, { path: string; note: string }> = {
   "GET /storage": { path: "/storage", note: "Vérification de la structure des données" },
   "GET /resources": { path: "/resources", note: "" },
   "GET /account": { path: "/account", note: "" },
+  "GET /progress": { path: "/progress", note: "" },
   "POST /storage": { path: "/storage", note: "Mise à jour de la structure des données" },
   "POST /gateway": { path: "/gateway", note: "Mise à jour des connexions IA" },
   "PUT /account": { path: "/account", note: "Modification de Lumaris Pro ou du message affiché" },
   "POST /access": { path: "/access", note: "Fermeture ou réouverture du compte" },
+  "POST /update": { path: "/all", note: "Mise à jour globale du compte" },
 };
 
 async function remember(env: any, action: string) {
