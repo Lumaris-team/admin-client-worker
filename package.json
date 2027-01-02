@@ -1,16 +1,17 @@
 {
-  "name": "repository-template",
+  "name": "admin-client-worker",
   "version": "1.0.0",
-  "description": "Cloudflare Workers repository template",
+  "private": true,
+  "description": "Accès temporaire de l'équipe Lumaris à un compte client",
+  "type": "module",
   "packageManager": "npm@11.16.0",
-  "engines": {
-    "node": ">=20"
-  },
+  "engines": { "node": ">=22.18" },
   "main": "src/index.ts",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "test": "echo \"Tests not configured yet\" && exit 0"
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261229.1",

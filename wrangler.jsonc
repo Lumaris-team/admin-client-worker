@@ -1,29 +1,28 @@
 {
-  // Principal informations
-  "name": "worker_name",
+  "name": "admin-client-worker",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-19",
-  "workers_dev": true,
   "compatibility_flags": ["nodejs_compat"],
 
-  // Static site
-  "assets": {
-    "directory": "./src/frontend",
-    "binding": "ASSETS"
-  },
+  // Public, but useless without a code confirmed by admin-worker.
+  "workers_dev": true,
+  "preview_urls": false,
 
-  // Observability
+  "vars": { "ADMIN_URL": "https://admin.lumaris.fr.eu.org" },
+
+  // ADMIN_SESSION_KEY is created once by update-client-account.
+  "services": [{ "binding": "UPDATER", "service": "update-client-account" }],
+  "d1_databases": [
+    { "binding": "settings", "database_name": "settings", "database_id": "__D1_ID_settings__" }
+  ],
+  "secrets_store_secrets": [
+    { "binding": "MAIN_USERNAME", "store_id": "__SECRET_STORE_ID__", "secret_name": "MAIN_USERNAME" }
+  ],
+
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
-    "logs": {
-      "enabled": true,
-      "head_sampling_rate": 1,
-      "invocation_logs": true
-    },
-    "traces": {
-      "enabled": true,
-      "head_sampling_rate": 1
-    }
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false },
+    "traces": { "enabled": false }
   }
 }
